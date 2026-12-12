@@ -6,14 +6,16 @@ Move files between your terminal and an SSH host without interrupting the remote
 
 ## Quick start
 
-Build on a Mac with Go 1.26+ and system OpenSSH:
+On a Mac with Git, Go 1.26+, and system OpenSSH:
 
 ```sh
+git clone https://github.com/1mpossible-code/tmux-ssh-drop.git
+cd tmux-ssh-drop
 go build -o bin/ssh-drop .
 ./bin/ssh-drop devbox
 ```
 
-Here `devbox` is an example SSH alias. To attach to remote tmux directly:
+Here `devbox` is an example SSH alias: run `ssh-drop devbox` in place of `ssh devbox` when you want file transfers. The host needs a shell for uploads, and SFTP enabled for downloads. To attach to remote tmux directly:
 
 ```sh
 ./bin/ssh-drop devbox tmux new-session -A -s dev
@@ -25,7 +27,9 @@ This works from a regular terminal tab or local tmux. The helper preserves `TERM
 
 Drag a screenshot from Finder onto the SSH terminal, or paste one absolute local file path as a bracketed paste. Verified PNG, JPEG, GIF, and WebP files upload automatically. For other regular files, press `y` to upload or `n` to decline, without Enter. Confirmation is local: it appears in a tmux popup when possible, otherwise inline. If you decline, the original paste is kept.
 
-When the remote tmux client and pane are still verified, tmux inserts the remote path into that exact pane without submitting it. If focus changes, the pane closes, or the target cannot be verified, the helper prints `Uploaded: /tmp/…` locally and pastes nothing. That fallback also works on hosts without tmux. PiG does not need a plugin.
+When the remote tmux client and pane are still verified, tmux inserts the remote path into that exact pane without submitting it. If focus changes, the pane closes, or the target cannot be verified, the helper prints `Uploaded: /tmp/…` locally and pastes nothing. That fallback also works on hosts without tmux.
+
+**Using PiG?** Attach to the remote tmux session where PiG is running, then drop a screenshot at its prompt. The helper replaces the manual upload-and-paste step, not PiG or any of its commands. PiG handles the attachment; you still press Enter yourself. No plugin is needed.
 
 ## Download via local tmux (optional)
 
